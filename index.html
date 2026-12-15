@@ -593,6 +593,38 @@
       margin-top:10px; color:#93a1d8; font-size:.9rem; text-align:center;
     }
 
+    .video-section{
+      width:100%; max-width:920px;
+      margin-top:8px;
+      background: linear-gradient(180deg, rgba(26,37,82,.9), rgba(16,24,56,.9));
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:24px;
+      padding:20px;
+      text-align:center;
+      box-shadow: 0 16px 40px rgba(0,0,0,.25);
+    }
+    .video-section h2{
+      font-family:'Baloo 2', cursive;
+      font-size:clamp(1.5rem, 4vw, 2.1rem);
+      margin:0 0 6px; color:#fff;
+    }
+    .video-section p{ margin:0 0 14px; color:var(--muted); }
+    .video-frame{
+      width:min(100%, 420px);
+      margin:0 auto;
+      border-radius:20px;
+      padding:6px;
+      background: linear-gradient(180deg, #7de7ff, #6f7bff 45%, #ffcc4d 100%);
+      box-shadow: 0 12px 30px rgba(0,0,0,.28);
+    }
+    .video-frame video{
+      width:100%;
+      display:block;
+      border-radius:15px;
+      background:#000;
+      max-height:74vh;
+    }
+
     /* floating stars decoration */
     .float-star{
       position:absolute; color:#ffe88a; font-size:22px; opacity:.7;
@@ -751,6 +783,17 @@
             <span>Toque para iniciar a missão</span>
           </button>
         </div>
+      </div>
+    </section>
+
+    <section class="video-section" aria-label="Vídeo do Lucca">
+      <h2>Recado do astronauta Lucca 🎬</h2>
+      <p>Aperte o play para ver uma mensagem especial!</p>
+      <div class="video-frame">
+        <video controls playsinline preload="metadata">
+          <source src="video-lucca.mp4" type="video/mp4" />
+          Seu navegador não conseguiu carregar o vídeo.
+        </video>
       </div>
     </section>
 
