@@ -527,20 +527,26 @@
       background: linear-gradient(180deg, rgba(26,37,82,.9), rgba(16,24,56,.9));
       border:1px solid rgba(255,255,255,.12);
       border-radius:20px;
-      padding:18px 16px;
+      padding:18px 14px;
       text-align:center;
       box-shadow: 0 10px 26px rgba(0,0,0,.2);
       min-width:0;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
     }
     .card .icon{font-size:1.8rem; display:block; margin-bottom:8px; filter: drop-shadow(0 4px 8px rgba(0,0,0,.25));}
     .card .label{
       font-size:.72rem; text-transform:uppercase; letter-spacing:.12em; color:#aeb9e8; font-weight:800; margin-bottom:6px;
+      width:100%; text-align:center;
     }
     .card .value{
       font-family:'Baloo 2', cursive;
       font-size:1.25rem; line-height:1.2; color:#fff; word-wrap:break-word;
+      width:100%; text-align:center;
     }
-    .card .value.small{font-size:1.05rem; font-family:'Nunito',sans-serif; font-weight:800; line-height:1.35;}
+    .card .value.small{font-size:1.02rem; font-family:'Nunito',sans-serif; font-weight:800; line-height:1.35;}
 
     .cta-area{
       width:100%; max-width:920px;
@@ -614,6 +620,7 @@
       background: rgba(255,255,255,.06);
       border:1px solid rgba(255,255,255,.12);
       border-radius:16px; padding:14px 8px;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
     }
     .count-num{
       font-family:'Baloo 2', cursive;
@@ -778,13 +785,17 @@
       .card{padding:16px 12px;}
     }
     @media (max-width: 420px){
+      .page{ padding: 22px 12px 50px; }
       .info{ grid-template-columns: 1fr 1fr; gap:10px; }
-      .card .value{font-size:1.1rem;}
-      .card .value.small{font-size:.95rem;}
+      .card{ padding:14px 8px; min-height:132px; }
+      .card .value{font-size:1.05rem; line-height:1.25;}
+      .card .value.small{font-size:.9rem; line-height:1.3;}
       .btn-whats{width:100%; justify-content:center;}
       .scene{ min-height:340px; }
       .rocket-wrap{ width:230px; height:280px; }
       .astronaut{ left: calc(50% - 128px); }
+      .countdown h2{ font-size:1.35rem; }
+      .count-num{ font-size:1.9rem; }
       @keyframes walkIn{
         0%{ opacity:0; transform: translateX(-10px) translateY(0) scale(.85); }
         10%{ opacity:1; }
@@ -1203,6 +1214,7 @@
       function openInvite() {
         if (started) return;
         playSpaceshipSound();
+        if (musicWanted) playMusic();
         tapStart.classList.add('opening');
         setTimeout(function(){ playScene(); }, 450);
       }
@@ -1266,6 +1278,9 @@
         if (musicWanted && bgMusic && bgMusic.paused) playMusic();
       }
       window.addEventListener('load', tryStartMusic);
+      document.addEventListener('DOMContentLoaded', tryStartMusic);
+      // tentativa imediata (pode ser bloqueada pelo navegador)
+      tryStartMusic();
       ['pointerdown','touchstart','keydown','scroll'].forEach(function(evt){
         document.addEventListener(evt, function(){ tryStartMusic(); }, { once: true, passive: true });
       });
