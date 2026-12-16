@@ -752,6 +752,30 @@
       background:#000;
       max-height:74vh;
     }
+    .video-frame .foto-destaque,
+    .youtube-frame .foto-destaque{
+      width:100%;
+      display:block;
+      border-radius:15px;
+      background:#000;
+      height:auto;
+    }
+    .youtube-frame{
+      width:min(100%, 720px);
+      margin:16px auto 0;
+      border-radius:20px;
+      padding:6px;
+      background: linear-gradient(180deg, #7de7ff, #6f7bff 45%, #ffcc4d 100%);
+      box-shadow: 0 12px 30px rgba(0,0,0,.28);
+    }
+    .youtube-frame iframe{
+      width:100%;
+      aspect-ratio:16/9;
+      display:block;
+      border:0;
+      border-radius:15px;
+      background:#000;
+    }
 
     /* floating stars decoration */
     .float-star{
@@ -998,6 +1022,14 @@
           Seu navegador não conseguiu carregar o vídeo.
         </video>
       </div>
+      <h3 style="margin:18px 0 8px; font-family:'Baloo 2',cursive; color:#fff; font-size:1.4rem;">Slideshow</h3>
+      <div class="video-frame">
+        <video id="slideshowVideo" controls playsinline preload="metadata" muted loop autoplay>
+          <source src="slideshow-fotos.mp4" type="video/mp4" />
+          Seu navegador não conseguiu carregar o vídeo.
+        </video>
+      </div>
+
     </section>
 
     <section class="info" aria-label="Informações do convite">
@@ -1308,6 +1340,22 @@
           });
         }, { threshold: 0.35 });
         obs2.observe(luccaVideo);
+      }
+
+      // Slideshow: auto-play ao rolar até ele
+      const slideshowVideo = document.getElementById('slideshowVideo');
+      if (slideshowVideo && 'IntersectionObserver' in window) {
+        const obs3 = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              const p = slideshowVideo.play();
+              if (p && typeof p.catch === 'function') { p.catch(function(){ /* bloqueado */ }); }
+            } else {
+              if (!slideshowVideo.paused) { slideshowVideo.pause(); }
+            }
+          });
+        }, { threshold: 0.25 });
+        obs3.observe(slideshowVideo);
       }
 
       // Contagem regressiva
